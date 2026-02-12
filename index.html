@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lavandeira.cat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f8f7f4;
+            color: #2c2c2c;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 560px;
+            text-align: center;
+        }
+
+        .photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: #1a1a1a;
+        }
+
+        .domain {
+            font-size: 0.95rem;
+            color: #888;
+            margin-bottom: 2rem;
+            letter-spacing: 0.02em;
+        }
+
+        p {
+            font-size: 1.05rem;
+            color: #444;
+            margin-bottom: 1.2rem;
+        }
+
+        a {
+            color: #2a6496;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(42, 100, 150, 0.3);
+            transition: border-color 0.2s;
+        }
+
+        a:hover {
+            border-bottom-color: #2a6496;
+        }
+
+        .links {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .links a {
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+
+        .lang-switch {
+            position: fixed;
+            top: 1.2rem;
+            right: 1.5rem;
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .lang-switch button {
+            background: none;
+            border: 1.5px solid #ccc;
+            border-radius: 4px;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #888;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.03em;
+        }
+
+        .lang-switch button:hover {
+            border-color: #999;
+            color: #555;
+        }
+
+        .lang-switch button.active {
+            border-color: #2a6496;
+            color: #2a6496;
+            background: rgba(42, 100, 150, 0.05);
+        }
+
+        .separator {
+            width: 40px;
+            height: 1px;
+            background: #ddd;
+            margin: 1.8rem auto;
+        }
+
+        #content-en { display: none; }
+    </style>
+</head>
+<body>
+    <div class="lang-switch">
+        <button id="btn-ca" class="active" onclick="setLang('ca')">CA</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+
+    <div class="container">
+        <img src="img/javi.jpg" alt="Javi Lavandeira" class="photo">
+
+        <h1>Javi Lavandeira</h1>
+        <div class="domain">lavandeira.cat</div>
+
+        <!-- Catalan (default) -->
+        <div id="content-ca">
+            <p>
+                Aquesta web va estar activa entre 2017 i 2024, dedicada al
+                referèndum d'independència de Catalunya de l'1 d'octubre de 2017.
+            </p>
+            <p>
+                Després de molts anys sense actualitzacions, el contingut havia
+                quedat desfasat i ja no era rellevant. Per això he decidit
+                retirar el lloc.
+            </p>
+
+            <div class="separator"></div>
+
+            <div class="links">
+                <a href="https://web.archive.org/web/*/lavandeira.cat">
+                    Consulta el contingut original a l'Internet Archive
+                </a>
+                <a href="https://lavandeira.net">
+                    Visita lavandeira.net — el meu lloc personal
+                </a>
+            </div>
+        </div>
+
+        <!-- English -->
+        <div id="content-en">
+            <p>
+                This website was active from 2017 to 2024, covering the
+                Catalan independence referendum of October 1, 2017.
+            </p>
+            <p>
+                After many years without updates, the content had become
+                outdated and was no longer relevant. I've decided to retire
+                the site.
+            </p>
+
+            <div class="separator"></div>
+
+            <div class="links">
+                <a href="https://web.archive.org/web/*/lavandeira.cat">
+                    Browse the original content on the Internet Archive
+                </a>
+                <a href="https://lavandeira.net">
+                    Visit lavandeira.net — my personal website
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            document.getElementById('content-ca').style.display = lang === 'ca' ? 'block' : 'none';
+            document.getElementById('content-en').style.display = lang === 'en' ? 'block' : 'none';
+            document.getElementById('btn-ca').classList.toggle('active', lang === 'ca');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.documentElement.lang = lang;
+        }
+
+        // Detect browser language
+        const browserLang = navigator.language || navigator.userLanguage || '';
+        setLang(browserLang.startsWith('ca') ? 'ca' : browserLang.startsWith('en') ? 'en' : 'ca');
+    </script>
+</body>
+</html>
