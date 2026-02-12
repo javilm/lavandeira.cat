@@ -5,6 +5,7 @@ CACHE=--no-cache
 
 build:
 	docker buildx build \
+		--builder lavnet-builder \
 		--platform linux/amd64,linux/arm64 \
 		-t $(REGISTRY_HOST)/$(IMAGE):$(TAG) \
 		$(CACHE) \
